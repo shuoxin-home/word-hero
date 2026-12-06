@@ -410,6 +410,11 @@ select.t{height:46px;background:#fff}
 @media (max-width:620px){ .opt-grid.wide{grid-template-columns:1fr!important} .prov-big{font-size:26px} .prov-sent{font-size:21px} .opt.prov,.opt.zhopt{font-size:17px;min-height:56px} }
 /* 再练一遍 */
 .btn.again{background:var(--blue-l);color:var(--blue-d);box-shadow:0 3px 0 rgba(47,111,224,.25)}
+/* 任务开关与开放日期 */
+.trow.closed{opacity:.75}
+.ib.off-btn{color:var(--orange-d)} .ib.on-btn{color:var(--green-d);font-weight:800}
+.tsw{background:var(--yellow-bg);border-radius:14px;padding:12px 14px;margin:-4px 0 10px}
+.dates{display:flex;gap:10px;flex-wrap:wrap} .dates>div{flex:1;min-width:150px}
 </style>
 
 <div id="app"><div id="fx"></div><div id="view"></div></div>
@@ -645,6 +650,71 @@ up 向上；往上 ⬆️ | Look up at the sky. 抬头看天空。
 stand up 站起；站立；起立 | Stand up, please. 请起立。
 open 开；打开 🔓 | Open your book, please. 请打开你的书。
 sit 坐 💺 | Please sit down. 请坐下。`;
+const UNIT7_LIST = `January 一月 | [January] is the first month of the year. 一月是一年中的第一个月。
+February 二月 | Spring Festival is in [February] this year. 今年春节在二月。
+fifty 五十 | My grandpa is [fifty] years old. 我爷爷五十岁了。
+sixty 六十 | There are [sixty] minutes in an hour. 一小时有六十分钟。
+gift 礼物 🎁 | This [gift] is for you. 这个礼物是给你的。
+firework 鞭炮；烟花 🎇 | The [firework] is very bright. 这个烟花很亮。
+goal 目标 🎯 | My [goal] is to read ten books. 我的目标是读十本书。
+money 金钱 💰 | I put my [money] in the box. 我把钱放进盒子里。
+riddle 谜语 🧩 | Can you guess this [riddle]? 你能猜出这个谜语吗？
+sound 声音 🔊 | I like the [sound] of the rain. 我喜欢雨的声音。
+wish 希望 🌠 | I [wish] you a happy new year. 祝你新年快乐。
+guess 猜测 🤔 | [Guess] what is in my bag. 猜猜我包里有什么。
+run 跑 🏃 | I can [run] very fast. 我能跑得很快。
+mean 意味着；代表 | What does this word [mean]? 这个词是什么意思？
+lucky 幸运的 🍀 | Today is my [lucky] day. 今天是我的幸运日。
+loud 大声的 📢 | The music is too [loud]. 音乐太大声了。
+Mrs. 女士；太太 👩 | [Mrs.] Wang is our English teacher. 王老师（女士）是我们的英语老师。
+make jiaozi 包饺子 🥟 | We [make jiaozi] at Spring Festival. 我们春节包饺子。
+lucky money 压岁钱 🧧 | I get [lucky money] from my grandma. 我从奶奶那里得到压岁钱。
+nice work 干得好 👍 | [Nice work], Tom! 干得好，汤姆！
+good luck （祝你们）好运 🤞 | [Good luck] in the new year! 祝你新年好运！
+watch the lantern show 观看灯笼展 🏮 | Let's [watch the lantern show] tonight. 我们今晚去看灯笼展吧。
+lantern riddle 灯谜 ❓ | I can guess the [lantern riddle]. 我能猜出这个灯谜。
+wear new clothes 穿新衣服 👗 | Children [wear new clothes] at Spring Festival. 孩子们春节穿新衣服。
+set off firecrackers 燃放鞭炮 🧨 | People [set off firecrackers] at night. 人们晚上燃放鞭炮。
+find out 发现 🔍 | Let's [find out] the answer. 我们来找出答案吧。
+run away 逃走 💨 | The monster is scared and [runs away]. 怪物吓得逃走了。
+a big monster 一个大怪物 👹 | There is [a big monster] in the story. 故事里有一个大怪物。
+be afraid of 害怕…… 😨 | I [am afraid of] the big dog. 我害怕那只大狗。
+more than 超过；多于 | There are [more than] fifty children here. 这里有五十多个孩子。
+Chinese characters 汉字 | I can write many [Chinese characters]. 我会写很多汉字。
+beautiful fireworks 美丽的烟花 🎆 | We can see [beautiful fireworks] in the sky. 我们能看到天空中美丽的烟花。
+my first time 我的第一次 🥇 | This is [my first time] to make jiaozi. 这是我第一次包饺子。
+Spring Festival 春节 🎊 | [Spring Festival] is coming. 春节快到了。
+Lantern Festival 元宵节 🌕 | We eat yuanxiao at the [Lantern Festival]. 我们元宵节吃元宵。`;
+const WEEK10_LIST = `job 工作 💼 | My dad likes his [job]. 我爸爸喜欢他的工作。
+bus 公共汽车；巴士 🚌 | I go to school by [bus]. 我坐公共汽车上学。
+driver 驾驶员；司机 🚗 | The bus [driver] is very kind. 那位公交车司机很和蔼。
+cook 厨师；烹调 🧑‍🍳 | My mum can [cook] noodles. 我妈妈会做面条。
+doctor 医生；大夫 🩺 | The [doctor] works in a hospital. 这位医生在医院工作。
+factory 工厂 🏭 | My uncle works in a car [factory]. 我叔叔在一家汽车工厂工作。
+worker 工人；工作者 👷 | He is a [worker]. 他是一名工人。
+farmer 农场主；农人 🧑‍🌾 | The [farmer] has many cows. 这位农民有很多奶牛。
+nurse 护士 🧑‍⚕️ | The [nurse] helps sick people. 护士帮助生病的人。
+taxi 出租车 🚕 | Let's take a [taxi]. 我们坐出租车吧。
+do 做；干；办（某事） | What do you [do]? 你是做什么工作的？
+lot 许多；大量 📚 | I have a [lot] of books. 我有很多书。
+a lot 大量；许多；很；非常 🙌 | Thank you [a lot]. 非常感谢你。
+medicine 药 💊 | Take your [medicine], please. 请吃药。
+really 确实；的确 | I [really] like English. 我真的很喜欢英语。
+kind 体贴的；慈祥的；种类 🤗 | My grandma is very [kind]. 我奶奶很慈祥。
+number 数字；数 🔢 | What is your phone [number]? 你的电话号码是多少？
+thirty 三十 | There are [thirty] students in my class. 我们班有三十个学生。
+forty 四十 | My mum is [forty] years old. 我妈妈四十岁了。
+fifty 五十 | I can count to [fifty]. 我能数到五十。
+sixty 六十 | My grandpa is [sixty] years old. 我爷爷六十岁了。
+seventy 七十 | The tree is [seventy] years old. 这棵树七十岁了。
+eighty 八十 | There are [eighty] books on the shelf. 书架上有八十本书。
+ninety 九十 | I got [ninety] in the test. 我考试得了九十分。
+hundred 一百 💯 | There are one [hundred] apples. 有一百个苹果。
+let 让 | [Let] me help you. 让我来帮你。
+tree 树；树木 🌳 | There is a bird in the [tree]. 树上有一只鸟。
+only 仅有的；只；仅 ☝️ | I have [only] one pen. 我只有一支笔。
+work 从事……工作；干活；工作 🔨 | My parents [work] in a factory. 我爸妈在工厂工作。
+hospital 医院 🏥 | The nurse works in a [hospital]. 这位护士在医院工作。`;
 const PROV_LIST = `Actions speak [louder] than words. 行动胜于言辞 | 行动比话说得更响 🏃
 Practice makes [perfect]. 熟能生巧 | 练习造就完美 🎹
 Where there is a [will], there is a way. 有志者事竟成 | 有意愿的地方就有路 🛤️
@@ -725,7 +795,11 @@ const SEEDS = [
   { id: 'tprov1', seed: 'proverb1', after: 'ttask2', name: '谚语学习', icon: '📜', kind: 'proverb', required: true, rawList: PROV_LIST, newPerDay: 4 },
   { id: 'tweek7', seed: 'week7', after: 'tprov1', name: 'Week 7 单词', icon: '📙', required: true, rawList: WEEK7_LIST, newPerDay: 0 },
   // Week 7 里的 close（关）、read（读）都是动词，先把读音定好；家长已经校正过的不动
-  { seed: 'week7pron', setPron: { close: { k: 'ipa', ipa: 'klˈoʊz', src: '人工整理（动词：关上）' }, read: { k: 'ipa', ipa: 'ɹˈiːd', src: '人工整理（读，现在）' } } }
+  { seed: 'week7pron', setPron: { close: { k: 'ipa', ipa: 'klˈoʊz', src: '人工整理（动词：关上）' }, read: { k: 'ipa', ipa: 'ɹˈiːd', src: '人工整理（读，现在）' } } },
+  { id: 'tunit7', seed: 'unit7', after: 'tweek7', name: 'Unit 7 必记单词', icon: '📕', required: true, rawList: UNIT7_LIST, newPerDay: 0 },
+  // jiaozi 是拼音、Mrs. 是缩写，自动转换容易读错，先定好读音；家长已经校正过的不动
+  { id: 'tweek10', seed: 'week10', after: 'tunit7', name: 'Week 10 单词', icon: '🚀', required: true, rawList: WEEK10_LIST, newPerDay: 0 },
+  { seed: 'unit7pron', setPron: { 'make jiaozi': { k: 'ipa', ipa: 'mˈeɪk ʤjˈaʊʣə', src: '人工整理（拼音 jiaozi）' }, 'mrs.': { k: 'ipa', ipa: 'mˈɪsɪz', src: '人工整理（Mrs. 读 missus）' } } }
 ];
 const SEED_IDS = ['nosample', ...SEEDS.map(x => x.seed)];
 
@@ -927,7 +1001,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 /* ---- 任务（每个任务有自己的词表和进度） ---- */
 const ICONS = ['📘', '📗', '📙', '📕', '📜', '🌍', '🦁', '🍎', '⚽', '🎵', '⭐', '🚀', '🏰'];
 const TCOL = ['var(--blue-l)', 'var(--green-bg)', 'var(--yellow-bg)', 'var(--orange-bg)', 'var(--purple-bg)'];
-const STATUS = { active: '进行中', paused: '已暂停', archived: '已归档' };
+const STATUS = { active: '打开', paused: '已关闭', archived: '已关闭' };
 const tcol = t => TCOL[Math.max(0, ICONS.indexOf(t.icon)) % TCOL.length];
 const genId = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const cleanEx = x => x && typeof x.en === 'string' && typeof x.b === 'string' && x.b && Number.isInteger(x.i) && x.en.substr(x.i, x.b.length) === x.b
@@ -953,6 +1027,12 @@ function newTask(o) {
     newPerDay: o.newPerDay == null || o.newPerDay === '' ? 6 : (Math.round(Number(o.newPerDay)) === 0 ? 0 : (Math.min(12, Math.max(1, Math.round(Number(o.newPerDay)))) || 6)),
     deadline: /^\d{4}-\d{2}-\d{2}$/.test(o.deadline || '') ? o.deadline : '',
     status: STATUS[o.status] ? o.status : 'active',
+    // 开放日期：openFrom 之前不出现；过了 deadline 且 autoClose 时自动关闭
+    openFrom: /^\d{4}-\d{2}-\d{2}$/.test(o.openFrom || '') ? o.openFrom : '',
+    autoClose: !!o.autoClose,
+    // 旧字段：以前关闭时可以选继续复习，现在关闭就是不显示、不复习，这个值不再用
+    keep: o.keep === 'review' || o.keep === 'stop' ? o.keep : (o.status === 'archived' ? 'review' : 'stop'),
+    closedAt: /^\d{4}-\d{2}-\d{2}$/.test(o.closedAt || '') ? o.closedAt : '',
     progress: (o.progress && typeof o.progress === 'object') ? o.progress : {},
     daily: (o.daily && o.daily.date) ? { date: o.daily.date, newDone: Number(o.daily.newDone) || 0 } : null,
     again: (o.again && Array.isArray(o.again.done)) ? { done: o.again.done.map(String).slice(0, 2000), round: Math.max(1, Number(o.again.round) || 1) } : null
@@ -1058,27 +1138,43 @@ const getP = k => { const [tid, wid] = splitKey(k), t = TK(tid); return (t && t.
 const prog = k => { const [tid, wid] = splitKey(k), t = TK(tid); if (!t) return { ...EMPTY_P }; return t.progress[wid] || (t.progress[wid] = { ...EMPTY_P }); };
 const keysOf = t => t.words.map(w => keyOf(t.id, w.id));
 const pOf = (t, w) => t.progress[w.id] || EMPTY_P;
-const activeTasks = () => S.tasks.filter(t => t.status === 'active');
-const reviewTasks = () => S.tasks.filter(t => t.status !== 'paused');   // 归档的任务仍然复习，暂停的不复习
+// 任务开关：status 为 active 是打开；paused（以及旧数据里的 archived）都是关闭：首页不显示、不复习、不进错词练习
+function isPend(t) { return !!(t && t.openFrom && today() < t.openFrom); }
+function isOn(t) { return !!(t && t.status === 'active' && !isPend(t)); }
+function isClosed(t) { return !!(t && t.status !== 'active'); }
+const activeTasks = () => S.tasks.filter(isOn);
+const reviewTasks = () => S.tasks.filter(isOn);   // 关闭的任务：不显示、不复习
+// 过了截止日期、设了自动关闭的任务：自动关闭
+function syncTasks() {
+  let ch = false;
+  S.tasks.forEach(t => {
+    if (t.status === 'active' && t.autoClose && t.deadline && today() > t.deadline) {
+      t.status = 'paused'; t.closedAt = today(); t.autoClosed = true; ch = true;
+      if (S.resume) { delete S.resume['task:' + t.id]; delete S.resume['again:' + t.id]; }
+    }
+  });
+  if (ch) save();
+  return ch;
+}
 function tDaily(t) { if (!t.daily || t.daily.date !== today()) t.daily = { date: today(), newDone: 0 }; return t.daily; }
 const unlearned = t => t.words.filter(w => !pOf(t, w).box);
 const mastered = t => t.words.filter(w => pOf(t, w).box === 6).length;
 const REVIEW_BATCH = 20;
 const grpSize = () => (GRADE[S.settings.grade] || GRADE.mid).group;
 const pickNew = t => {
-  if (t.status !== 'active') return [];
+  if (!isOn(t)) return [];
   const n = t.newPerDay ? Math.max(0, t.newPerDay - tDaily(t).newDone) : grpSize();   // 不限：每次一组，学完可以接着学
   return unlearned(t).slice(0, n).map(w => keyOf(t.id, w.id));
 };
 const npdText = t => t.newPerDay ? `每天 ${t.newPerDay} ${t.kind === 'proverb' ? '条' : '个'}` : '每天不限';
 const isDue = p => !!(p && p.box >= 1 && p.box <= 5 && p.due && p.due <= today());
-const dueOf = t => t.status === 'paused' ? [] : t.words.filter(w => isDue(t.progress[w.id])).map(w => keyOf(t.id, w.id));
+const dueOf = t => !isOn(t) ? [] : t.words.filter(w => isDue(t.progress[w.id])).map(w => keyOf(t.id, w.id));
 // 首页显示的任务：进行中的，加上已归档但还有词要复习的
-const homeTasks = () => S.tasks.filter(t => t.status === 'active' || (t.status === 'archived' && dueOf(t).length));
+const homeTasks = () => S.tasks.filter(isOn);
 const hasWork = t => !!(dueOf(t).length || pickNew(t).length);
 /* ---- 再练一遍：任务全部学完后，按组把学新词的整套题再走一遍 ----
    t.again = { done: [已经再练过的词], round: 第几遍 }；练对的词盒子不变，练错的进错词本、退回盒子 1 */
-const againOn = t => !!(t && t.status === 'active' && t.words.length && !unlearned(t).length);
+const againOn = t => !!(t && isOn(t) && t.words.length && !unlearned(t).length);
 function againState(t) {
   const ids = new Set(t.words.map(w => w.id));
   if (!t.again || typeof t.again !== 'object') t.again = { done: [], round: 1 };
@@ -1092,7 +1188,7 @@ function pickAgain(t) {
 }
 const againLeft = t => t.words.length - againState(t).done.length;
 const dueReviews = () => reviewTasks().flatMap(t => t.words.filter(w => isDue(t.progress[w.id])).map(w => keyOf(t.id, w.id)));
-const wrongList = () => S.tasks.flatMap(t => t.words.filter(w => pOf(t, w).inWrong).map(w => keyOf(t.id, w.id)));
+const wrongList = () => S.tasks.filter(isOn).flatMap(t => t.words.filter(w => pOf(t, w).inWrong).map(w => keyOf(t.id, w.id)));
 // 今天"打卡"的标准：复习做完 + 所有必做任务的新词做完（选做不影响）
 // 不限每天数量的必做任务：当天学完一组就算完成
 const dayComplete = () => !dueReviews().length && activeTasks().filter(t => t.required).every(t => !pickNew(t).length || (!t.newPerDay && tDaily(t).newDone > 0));
@@ -1361,7 +1457,7 @@ const TTS = {
   async warm() {
     if (!this.usable()) return;
     const voice = this.voice(), words = [], sents = [];
-    S.tasks.filter(t => t.status !== 'paused').forEach(t => t.words.forEach(w => {
+    S.tasks.filter(isOn).forEach(t => t.words.forEach(w => {
       words.push(w.en); (w.ex || []).forEach(x => x.en && sents.push(x.en));
     }));
     let have;
@@ -1532,7 +1628,7 @@ function resumeLeft(key) {
 function restoreSess(rs) {
   const key = sessKey(rs.mode, rs.tid);
   if (!rs || !Array.isArray(rs.tasks)) return false;
-  if ((rs.mode === 'task' || rs.mode === 'again') && !(TK(rs.tid) && TK(rs.tid).status === 'active')) return false;
+  if ((rs.mode === 'task' || rs.mode === 'again') && !isOn(TK(rs.tid))) return false;
   if (rs.mode === 'review' && rs.tid && !TK(rs.tid)) return false;
   // 家长改过词表时，去掉已经不存在的词
   const valid = k => { const [tid, wid] = splitKey(String(k)), t = TK(tid); return !!(t && t.words.some(w => w.id === wid)); };
@@ -2116,7 +2212,7 @@ function vTaskCard(t) {
   if (td) info.push(`今天学了 ${td} ${unitOf(t)}`);
   if (dl) info.push(dl);
   return `<div class="tcard"><div class="ticon" style="background:${tcol(t)}">${t.icon}</div>
-    <div class="grow"><div class="tname">${esc(t.name)} <span class="badge ${t.required ? 'req' : 'opt'}">${t.required ? '必做' : '选做'}</span>${t.status === 'archived' ? ' <span class="badge new">已归档·只复习</span>' : ''}</div>
+    <div class="grow"><div class="tname">${esc(t.name)} <span class="badge ${t.required ? 'req' : 'opt'}">${t.required ? '必做' : '选做'}</span>${t.status === 'archived' ? ' <span class="badge new">已关闭·只复习</span>' : ''}</div>
       <div class="muted small">${info.join(' · ')}</div>
       <div class="bar thin"><div style="width:${pct}%"></div></div></div>
     <div class="acts">${act}${doneBadge}${againBtn}${dictBtn}</div></div>`;
@@ -2124,6 +2220,7 @@ function vTaskCard(t) {
 
 function vHome() {
   const act = activeTasks(), list = homeTasks(), wb = wrongList();
+  const soon = S.tasks.filter(t => t.status === 'active' && isPend(t)).sort((a, b) => a.openFrom < b.openFrom ? -1 : 1);
   const c = [0, 0, 0, 0, 0, 0, 0]; S.tasks.forEach(t => t.words.forEach(w => c[pOf(t, w).box]++));
   const doneToday = S.lastStudy === today();
   return `
@@ -2135,7 +2232,8 @@ function vHome() {
   <div class="card">
     <h2>今天的任务</h2>
     ${doneToday ? `<div class="all-done">🔥 今天的必做任务都完成啦！${list.some(hasWork) ? '还想学的话，可以接着学下一组～' : '明天再来吧～'}</div>` : ''}
-    ${list.length ? `<div class="muted small" style="margin:-6px 0 12px">每个任务分开学：点哪个任务，就只出这个任务的单词；有到期的词会先复习。</div>${list.map(vTaskCard).join('')}` : '<div class="muted center" style="padding:20px">家长还没有布置任务，请家长到"家长入口"新建任务</div>'}
+    ${list.length ? `<div class="muted small" style="margin:-6px 0 12px">每个任务分开学：点哪个任务，就只出这个任务的单词；有到期的词会先复习。</div>${list.map(vTaskCard).join('')}` : soon.length ? '<div class="muted center" style="padding:20px">今天没有要做的任务，休息一下吧～</div>' : '<div class="muted center" style="padding:20px">家长还没有布置任务，请家长到"家长入口"新建任务</div>'}
+    ${soon.length ? `<div class="muted small" style="margin-top:10px">🗓️ 快要开放：${soon.slice(0, 3).map(t => `${t.icon} ${esc(t.name)}（${fmtD(t.openFrom)}）`).join('、')}</div>` : ''}
   </div>
   ${vGoal()}
   <div class="card">
@@ -2582,7 +2680,7 @@ function vImport() {
     <div class="seg"><button class="${mode === 'new' ? 'on' : ''}" onclick="App.impMode('new')">新建为一个任务</button>${mt.length ? `<button class="${mode === 'merge' ? 'on' : ''}" onclick="App.impMode('merge')">合并到已有任务</button>` : ''}</div>
     ${mode === 'new'
       ? `<label class="f">任务名称</label><input id="imp_name" class="t" maxlength="20" value="${esc(IMP.name)}" oninput="App.impName(this.value)">`
-      : `<label class="f">合并到</label><select id="imp_tgt" class="t" onchange="App.impTgt(this.value)">${mt.map(t => `<option value="${t.id}" ${t === tgt ? 'selected' : ''}>${t.icon} ${esc(t.name)}${t.status !== 'active' ? '（' + STATUS[t.status] + '）' : ''}</option>`).join('')}</select>
+      : `<label class="f">合并到</label><select id="imp_tgt" class="t" onchange="App.impTgt(this.value)">${mt.map(t => `<option value="${t.id}" ${t === tgt ? 'selected' : ''}>${t.icon} ${esc(t.name)}${isClosed(t) ? '（已关闭）' : ''}</option>`).join('')}</select>
          <div class="muted small" style="margin-top:6px">其中 ${fresh} 个是这个任务里没有的，重复的词会自动跳过。</div>`}
     ${gl ? `<label class="check"><input type="checkbox" id="imp_set"> 同时把孩子的年级改成：${gl}</label>` : ''}
     <div style="margin-top:14px"><button class="btn green" onclick="App.applyImport()">确认导入</button></div>
@@ -2606,15 +2704,16 @@ function exInfo(ws) {
   return s;
 }
 
-function planText(n, npd, dl) {
+function planText(n, npd, dl, of) {
   if (!n) return '这个任务里的词都学过了。';
+  const st = of && of > today() ? of : today();
   if (!npd) {
     const g = grpSize(), days = Math.ceil(n / g);
     let s = `还有 ${n} 个没学，每天不限，一组 ${g} 个。每天学一组大约 ${days} 天学完，多学几组会更快`;
     if (dl) {
-      const left = diffDays(today(), dl) + 1;
+      const left = diffDays(st, dl) + 1;
       if (left <= 0) s += '。⚠️ 截止日期已经过了';
-      else if (days > left) s += `。⚠️ 离截止只剩 ${left} 天，每天要学大约 ${Math.ceil(n / left)} 个（${Math.ceil(n / left / g)} 组）`;
+      else if (days > left) s += `。⚠️ ${st === today() ? '离截止只剩' : '开放期只有'} ${left} 天，每天要学大约 ${Math.ceil(n / left)} 个（${Math.ceil(n / left / g)} 组）`;
       else s += '，每天一组截止前就能学完 ✅';
     }
     return s + '。';
@@ -2622,30 +2721,53 @@ function planText(n, npd, dl) {
   const days = Math.ceil(n / npd);
   let s = `还有 ${n} 个没学，每天 ${npd} 个，大约 ${days} 天学完新词`;
   if (dl) {
-    const left = diffDays(today(), dl) + 1;
+    const left = diffDays(st, dl) + 1;
     if (left <= 0) s += '。⚠️ 截止日期已经过了';
-    else if (days > left) s += `。⚠️ 离截止只剩 ${left} 天，来不及，建议每天学 ${Math.ceil(n / left)} 个`;
+    else if (days > left) s += `。⚠️ ${st === today() ? '离截止只剩' : '开放期只有'} ${left} 天，来不及，建议每天学 ${Math.ceil(n / left)} 个`;
     else s += '，截止前能学完 ✅';
   }
   return s + '。';
 }
 
+const fmtD = d => { if (!d) return ''; const [, m, dd] = d.split('-').map(Number); return `${m}月${dd}日`; };
+function openText(t) {
+  if (!t.openFrom && !t.deadline) return '';
+  const rng = t.openFrom && t.deadline ? `${fmtD(t.openFrom)}～${fmtD(t.deadline)}` : t.openFrom ? `${fmtD(t.openFrom)} 起` : `截止 ${fmtD(t.deadline)}`;
+  const st = isClosed(t) ? (t.closedAt ? ` · ${fmtD(t.closedAt)}${t.autoClosed ? '自动' : ''}关闭` : '') : isPend(t) ? ` · 还有 ${diffDays(today(), t.openFrom)} 天开放` : t.deadline ? ' · ' + dlText(t.deadline) + (t.autoClose ? '，到期自动关闭' : '') : '';
+  return ' · 📅 ' + rng + st;
+}
+// 关闭 / 重新打开：在任务那一行下面展开确认
+let TSW = null;
+function vTsw(t) {
+  if (!isClosed(t)) return `<div class="tsw"><b>关闭「${esc(t.name)}」</b>
+    <div class="muted small" style="margin:4px 0 8px">关闭后孩子首页看不到这个任务，不出新词，也不用复习。学习进度会保留，重新打开后接着学。</div>
+    <div class="btns" style="justify-content:flex-start;margin-top:10px"><button class="btn orange sm" onclick="App.tswGo()">确认关闭</button><button class="btn ghost sm" onclick="App.tswCancel()">取消</button></div></div>`;
+  const dlPast = t.deadline && today() > t.deadline;
+  return `<div class="tsw"><b>重新打开「${esc(t.name)}」</b>
+    <div class="muted small" style="margin:4px 0 8px">学习进度都还在，孩子首页会重新出现这个任务。</div>
+    ${dlPast ? `<label class="f" style="margin-top:4px">原来的截止日期 ${fmtD(t.deadline)} 已经过了，新的截止日期（可不填）</label>
+    <input id="tsw_dl" class="t" type="date" value="" style="max-width:220px">
+    <div class="muted small" style="margin-top:4px">不填就不设截止日期，也不会再自动关闭。</div>` : ''}
+    <div class="btns" style="justify-content:flex-start;margin-top:10px"><button class="btn green sm" onclick="App.tswGo()">确认打开</button><button class="btn ghost sm" onclick="App.tswCancel()">取消</button></div></div>`;
+}
 function vTaskList() {
   const act = activeTasks(), g = GRADE[S.settings.grade];
   const perDay = list => list.reduce((s, t) => s + Math.min(t.newPerDay || g.group, unlearned(t).length), 0);
   const anyUnl = act.some(t => !t.newPerDay);
   const total = perDay(act), req = perDay(act.filter(t => t.required));
-  const cur = S.tasks.filter(t => t.status !== 'archived'), arc = S.tasks.filter(t => t.status === 'archived');
+  const cur = S.tasks.filter(t => !isClosed(t)), arc = S.tasks.filter(isClosed);
   const row = (t, i, arr) => {
-    const tot = t.words.length, learned = tot - unlearned(t).length;
-    return `<div class="trow"><div class="ticon sm" style="background:${tcol(t)}">${t.icon}</div>
-      <div class="grow"><div class="tname">${esc(t.name)} <span class="badge ${t.required ? 'req' : 'opt'}">${t.required ? '必做' : '选做'}</span>${t.status !== 'active' ? ` <span class="badge new">${STATUS[t.status]}</span>` : ''}</div>
-        <div class="muted small">${isPV(t) ? '📜 谚语 · ' : ''}${tot} ${unitOf(t)} · 已学 ${learned} · 已掌握 ${mastered(t)} · ${npdText(t)}${t.deadline ? ' · ' + dlText(t.deadline) : ''}</div></div>
+    const tot = t.words.length, learned = tot - unlearned(t).length, cl = isClosed(t);
+    const tag = cl ? '<span class="badge new">已关闭</span>' : isPend(t) ? `<span class="badge new">${fmtD(t.openFrom)} 开放</span>` : '';
+    return `<div class="trow ${cl ? 'closed' : ''}"><div class="ticon sm" style="background:${tcol(t)}">${t.icon}</div>
+      <div class="grow"><div class="tname">${esc(t.name)} <span class="badge ${t.required ? 'req' : 'opt'}">${t.required ? '必做' : '选做'}</span> ${tag}</div>
+        <div class="muted small">${isPV(t) ? '📜 谚语 · ' : ''}${tot} ${unitOf(t)} · 已学 ${learned} · 已掌握 ${mastered(t)} · ${npdText(t)}${openText(t)}</div></div>
       <div class="tops">
-        <button class="ib" onclick="App.tmove('${t.id}',-1)" ${i === 0 ? 'disabled' : ''} aria-label="上移">↑</button>
-        <button class="ib" onclick="App.tmove('${t.id}',1)" ${i === arr.length - 1 ? 'disabled' : ''} aria-label="下移">↓</button>
+        ${cl ? '' : `<button class="ib" onclick="App.tmove('${t.id}',-1)" ${i === 0 ? 'disabled' : ''} aria-label="上移">↑</button>
+        <button class="ib" onclick="App.tmove('${t.id}',1)" ${i === arr.length - 1 ? 'disabled' : ''} aria-label="下移">↓</button>`}
+        <button class="ib ${cl ? 'on-btn' : 'off-btn'}" onclick="App.tsw('${t.id}')">${cl ? '▶️ 重新打开' : '⏹ 关闭'}</button>
         <button class="ib" onclick="App.edit('${t.id}')">✏️ 编辑</button>
-      </div></div>`;
+      </div></div>${TSW && TSW.id === t.id ? vTsw(t) : ''}`;
   };
   return `<div class="card">
     <div class="between"><h3 style="margin:0">我布置的任务</h3><button class="btn sm green" onclick="App.edit('new')">＋ 新建任务</button></div>
@@ -2655,7 +2777,7 @@ function vTaskList() {
       ? `<div class="notice">⚠️ 进行中的任务每天${anyUnl ? '至少' : '加起来'}要学 ${total} 个新词（必做 ${req} 个），超过了${g.label}建议的 ${g.maxNew} 个。孩子容易累，可以给任务设一个每天的数量，或者先暂停一个任务。${anyUnl ? `<br>"每天不限"的任务按一组 ${g.group} 个算：每天学完一组就算完成，想多学可以接着学下一组。` : ''}</div>`
       : act.length ? `<div class="muted small" style="margin-top:10px">每天${anyUnl ? '至少' : '一共'}安排 ${total} 个新词（必做 ${req} 个），${g.label}建议不超过 ${g.maxNew} 个。${anyUnl ? `"每天不限"的任务按一组 ${g.group} 个算，学完一组可以接着学。` : ''}</div>` : ''}
   </div>
-  ${arc.length ? `<div class="card"><h3>🗂️ 已归档（${arc.length}）</h3><div class="muted small" style="margin-bottom:6px">不再出新词，已学的词仍会按时复习。</div>${arc.map(row).join('')}</div>` : ''}`;
+  ${arc.length ? `<div class="card"><h3>🗂️ 已关闭的任务（${arc.length}）</h3><div class="muted small" style="margin-bottom:6px">孩子首页看不到，不出新词也不复习，错词本里也不出现。点"重新打开"可以接着学，进度都还在，到期的词会接着复习。</div>${arc.map(row).join('')}</div>` : ''}`;
 }
 
 function vEditor() {
@@ -2687,12 +2809,18 @@ function vEditor() {
     <label class="f">每天新学 <b id="e_npdv">${unl ? '不限' : npd + ' 个'}</b></label>
     <label class="check" style="margin-top:0"><input type="checkbox" id="e_unl" ${unl ? 'checked' : ''} onchange="App.edPlan()"> 不限制每天学几个（每组 ${grp} 个，学完一组可以接着学，当天学完一组就算完成）</label>
     <input id="e_npd" type="range" min="1" max="12" value="${unl ? 6 : npd}" style="width:100%;${unl ? 'opacity:.35' : ''}" ${unl ? 'disabled' : ''} oninput="App.edPlan()">
-    <label class="f">截止日期（可不填）</label>
-    <div class="between" style="flex-wrap:nowrap"><input id="e_dl" class="t" type="date" value="${t ? t.deadline : ''}" onchange="App.edPlan()" style="flex:1"><button class="btn ghost sm" onclick="App.edClearDl()">清除</button></div>
+    <label class="f">📅 开放日期（都可以不填）</label>
+    <div class="dates">
+      <div><div class="muted small">从哪天开始</div><input id="e_of" class="t" type="date" value="${t ? t.openFrom : ''}" onchange="App.edPlan()"></div>
+      <div><div class="muted small">到哪天截止</div><input id="e_dl" class="t" type="date" value="${t ? t.deadline : ''}" onchange="App.edPlan()"></div>
+      <button class="btn ghost sm" style="align-self:end" onclick="App.edClearDl()">清除</button>
+    </div>
+    <label class="check"><input type="checkbox" id="e_ac" ${t && t.autoClose ? 'checked' : ''} onchange="App.edPlan()"> 过了截止日期自动关闭（不勾的话，过期了只是提醒，孩子还能接着学）</label>
+    <div class="muted small" style="margin-top:4px">没到开始日期时，孩子首页看不到这个任务。</div>
+    <div class="muted small" style="margin-top:4px">关闭（手动或到期自动）后，孩子首页看不到这个任务，也不用复习；重新打开后接着学。</div>
     <div id="e_plan" class="muted small" style="margin-top:8px">${t ? planText(n0, npd, t.deadline) : '填好单词后，这里会显示大约几天能学完。'}</div>
-    ${t ? `<label class="f">状态</label>
-    <div class="seg">${Object.keys(STATUS).map(s => `<button class="${E.status === s ? 'on' : ''}" onclick="App.edStatus('${s}',this)">${STATUS[s]}</button>`).join('')}</div>
-    <div class="muted small" style="margin-top:6px">暂停：新词和复习都先停下。归档：学完的单元收起来，不再出新词，已学的词仍按时复习。</div>` : ''}
+    ${t ? `<label class="f">现在的状态</label>
+    <div class="seg"><button class="${E.status === 'active' ? 'on' : ''}" onclick="App.edStatus('active',this)">打开</button><button class="${E.status !== 'active' ? 'on' : ''}" onclick="App.edStatus('closed',this)">关闭</button></div>` : ''}
     <div class="btns" style="justify-content:flex-start;margin-top:18px">
       <button class="btn green" onclick="App.saveTask()">${t ? '保存' : '创建任务'}</button>
       ${t ? '<button class="btn orange sm" onclick="App.delTask(this)">🗑️ 删除任务</button>' : ''}
@@ -2786,7 +2914,7 @@ function vParent() {
       <div class="muted small">连续打卡 ${curStreak()} 天 · 累计获得 ⭐ ${S.starsEarned || 0} 颗（现在有 ${S.stars} 颗）· 已兑换头像 ${S.avatars.length - FREE_AV.length} 个 · 今日待复习 ${dueReviews().length} 个</div></div>
     <div class="card"><h3>各任务进度</h3>
       <div class="tw"><table><tr><th>任务</th><th>词数</th><th>已学</th><th>掌握率</th><th>错词</th><th>听写最好</th><th>截止</th></tr>
-      ${all.map(t => { const b = dictBest(t.id); return `<tr><td>${t.icon} ${esc(t.name)}${t.status !== 'active' ? ` <span class="badge new">${STATUS[t.status]}</span>` : ''}</td><td>${t.words.length}</td><td>${t.words.length - unlearned(t).length}</td><td>${t.words.length ? Math.round(mastered(t) / t.words.length * 100) : 0}%</td><td>${wrongOf(t)}</td><td>${b ? `${b.c}/${b.n}（${pctOf(b.c, b.n)}%）` : dictDue(t) ? '<span class="badge warn">待听写</span>' : '—'}</td><td>${t.deadline ? dlText(t.deadline) : '—'}</td></tr>`; }).join('')}</table></div></div>
+      ${all.map(t => { const b = dictBest(t.id); return `<tr><td>${t.icon} ${esc(t.name)}${isClosed(t) ? ' <span class="badge new">已关闭</span>' : isPend(t) ? ` <span class="badge new">${fmtD(t.openFrom)} 开放</span>` : ''}</td><td>${t.words.length}</td><td>${t.words.length - unlearned(t).length}</td><td>${t.words.length ? Math.round(mastered(t) / t.words.length * 100) : 0}%</td><td>${wrongOf(t)}</td><td>${b ? `${b.c}/${b.n}（${pctOf(b.c, b.n)}%）` : dictDue(t) ? '<span class="badge warn">待听写</span>' : '—'}</td><td>${t.deadline ? dlText(t.deadline) : '—'}</td></tr>`; }).join('')}</table></div></div>
     <div class="card"><h3>📝 听写记录（最近 10 次）</h3>
       ${(S.dictLog || []).length ? `<div class="tw"><table><tr><th>日期</th><th>任务</th><th>方式</th><th>范围</th><th>成绩</th><th>得星</th><th>写错的词</th></tr>
       ${[...S.dictLog].reverse().slice(0, 10).map(x => { const t = TK(x.tid); const ws = x.wrong.map(y => { const w = t && t.words.find(z => z.id === y.id); return esc(w ? w.en : y.id) + (y.ans ? `<span class="muted">（${esc(y.ans)}）</span>` : ''); });
@@ -2856,6 +2984,7 @@ function vParent() {
 
 let LAST_KEY = '';
 function render() {
+  syncTasks();
   const el = document.getElementById('view');
   const key = [view, SESS ? SESS.i : '', PTAB, PEDIT || '', DICT ? DICT.i + DICT.stage : ''].join('/');
   const moved = key !== LAST_KEY; LAST_KEY = key;
@@ -3033,8 +3162,9 @@ const App = {
     delArm = false; PIC = null; PRON = null;
     if (tid === 'new') {
       const used = new Set(S.tasks.map(t => t.icon));
-      EDIT = { icon: ICONS.find(i => !used.has(i)) || ICONS[0], required: !S.tasks.some(t => t.required), status: 'active', kind: 'word' };
-    } else if (tid) { const t = TK(tid); if (!t) return; EDIT = { icon: t.icon, required: t.required, status: t.status, kind: t.kind || 'word' }; }
+      EDIT = { icon: ICONS.find(i => !used.has(i)) || ICONS[0], required: !S.tasks.some(t => t.required), status: 'active', kind: 'word', keep: 'stop' };
+    } else if (tid) { const t = TK(tid); if (!t) return; EDIT = { icon: t.icon, required: t.required, status: t.status, kind: t.kind || 'word', keep: t.keep || 'stop' }; }
+    TSW = null;
     PEDIT = tid || null; render();
     try { window.scrollTo(0, 0); } catch (e) {}
   },
@@ -3050,7 +3180,25 @@ const App = {
     App.edPlan();
   },
   edReq(v, el) { EDIT.required = v; segOn(el); },
-  edStatus(s, el) { EDIT.status = s; segOn(el); },
+  edStatus(s, el) { EDIT.status = s === 'active' ? 'active' : 'closed'; segOn(el); },
+  edKeep(k, el) { EDIT.keep = k === 'review' ? 'review' : 'stop'; segOn(el); },
+  /* ---- 关闭 / 重新打开任务 ---- */
+  tsw(tid) { const t = TK(tid); if (!t) return; TSW = TSW && TSW.id === tid ? null : { id: tid, keep: t.keep || 'stop' }; render(); },
+  tswKeep(k) { if (TSW) { TSW.keep = k === 'review' ? 'review' : 'stop'; render(); } },
+  tswCancel() { TSW = null; render(); },
+  tswGo() {
+    const t = TSW && TK(TSW.id); if (!t) return;
+    if (!isClosed(t)) {
+      t.status = 'paused'; t.closedAt = today(); t.autoClosed = false;
+      if (S.resume) { delete S.resume['task:' + t.id]; delete S.resume['again:' + t.id]; }
+      toast(`已关闭「${t.name}」`);
+    } else {
+      if (t.deadline && today() > t.deadline) { const v = (document.getElementById('tsw_dl') || {}).value || ''; t.deadline = /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today() ? v : ''; if (!t.deadline) t.autoClose = false; }
+      t.status = 'active'; t.closedAt = ''; t.autoClosed = false;
+      toast(`已重新打开「${t.name}」${isPend(t) ? '，' + fmtD(t.openFrom) + ' 开放' : ''}`);
+    }
+    TSW = null; save(); render();
+  },
   edPlan() {
     const t = PEDIT && PEDIT !== 'new' ? TK(PEDIT) : null;
     const unl = !!(document.getElementById('e_unl') || {}).checked, sl = document.getElementById('e_npd');
@@ -3059,25 +3207,34 @@ const App = {
     if (sl) { sl.disabled = unl; if (sl.style) sl.style.opacity = unl ? '.35' : ''; }
     const nv = document.getElementById('e_npdv'); if (nv) nv.textContent = unl ? '不限' : npd + ' 个';
     const ws = parseKind(EDIT.kind, raw), n = ws.filter(w => !(t && (t.progress[w.id] || EMPTY_P).box)).length;
-    const el = document.getElementById('e_plan'); if (el) el.innerHTML = ws.length ? planText(n, npd, dl) : '填好单词后，这里会显示大约几天能学完。';
+    const of = (document.getElementById('e_of') || {}).value || '';
+    const el = document.getElementById('e_plan'); if (el) el.innerHTML = of && dl && of > dl ? '<span style="color:var(--orange-d)">⚠️ 开始日期在截止日期后面，请检查一下。</span>' : ws.length ? planText(n, npd, dl, of) : '填好单词后，这里会显示大约几天能学完。';
     const ee = document.getElementById('e_ex'); if (ee) ee.innerHTML = EDIT.kind === 'proverb' ? '' : exInfo(ws);
     const ph = document.getElementById('e_pvhelp'); if (ph && EDIT.kind === 'proverb') ph.innerHTML = PV_HELP + (ws.length ? `<br><b>识别到 ${ws.length} 条：</b>` + ws.slice(0, 20).map(w => `${w.emo || ''} ${blankSent(w)}`).join('　/　') : '');
   },
-  edClearDl() { const el = document.getElementById('e_dl'); if (el) el.value = ''; App.edPlan(); },
+  edClearDl() { ['e_dl', 'e_of'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); const ac = document.getElementById('e_ac'); if (ac) ac.checked = false; App.edPlan(); },
   saveTask() {
     const name = ((document.getElementById('e_name') || {}).value || '').trim();
     if (!name) { toast('请给任务起个名字'); return; }
     const raw = (document.getElementById('e_raw') || {}).value || '', ws = parseKind(EDIT.kind, raw);
     if (!ws.length) { toast(EDIT.kind === 'proverb' ? '没有识别到谚语，请检查格式' : '没有识别到单词，请检查格式'); return; }
     const npd = (document.getElementById('e_unl') || {}).checked ? 0 : (Number((document.getElementById('e_npd') || {}).value) || 5), dl = (document.getElementById('e_dl') || {}).value || '';
+    const of = (document.getElementById('e_of') || {}).value || '', ac = !!(document.getElementById('e_ac') || {}).checked && !!dl;
+    if (of && dl && of > dl) { toast('开始日期在截止日期后面，请改一下'); return; }
     let msg;
     if (PEDIT === 'new') {
-      const t = newTask({ name, icon: EDIT.icon, required: EDIT.required, rawList: raw, words: ws, newPerDay: npd, deadline: dl, kind: EDIT.kind });
-      S.tasks.push(t); msg = `已创建任务「${t.name}」，共 ${ws.length} ${unitOf(t)}`;
+      const t = newTask({ name, icon: EDIT.icon, required: EDIT.required, rawList: raw, words: ws, newPerDay: npd, deadline: dl, kind: EDIT.kind, openFrom: of, autoClose: ac, keep: EDIT.keep });
+      S.tasks.push(t); msg = `已创建任务「${t.name}」，共 ${ws.length} ${unitOf(t)}${isPend(t) ? '，' + fmtD(of) + ' 开放' : ''}`;
     } else {
       const t = TK(PEDIT); if (!t) return;
+      const wasClosed = isClosed(t), closeNow = EDIT.status !== 'active';
       Object.assign(t, { name: name.slice(0, 20), icon: EDIT.icon, required: EDIT.required, rawList: raw, words: ws,
-        newPerDay: npd === 0 ? 0 : Math.min(12, Math.max(1, npd)), deadline: /^\d{4}-\d{2}-\d{2}$/.test(dl) ? dl : '', status: EDIT.status });
+        newPerDay: npd === 0 ? 0 : Math.min(12, Math.max(1, npd)), deadline: /^\d{4}-\d{2}-\d{2}$/.test(dl) ? dl : '',
+        openFrom: /^\d{4}-\d{2}-\d{2}$/.test(of) ? of : '', autoClose: ac, keep: EDIT.keep });
+      if (closeNow) { t.status = 'paused'; if (!wasClosed) { t.closedAt = today(); t.autoClosed = false; if (S.resume) { delete S.resume['task:' + t.id]; delete S.resume['again:' + t.id]; } } }
+      else { t.status = 'active'; t.closedAt = ''; t.autoClosed = false;
+        // 截止日期已经过了还勾着自动关闭：打开的同时去掉自动关闭，免得马上又被关掉
+        if (t.autoClose && t.deadline && today() > t.deadline) { t.autoClose = false; toast('截止日期已经过了，没有开启自动关闭'); } }
       msg = `已保存「${t.name}」`;
     }
     save(); PEDIT = null; render(); toast(msg);
@@ -3089,7 +3246,7 @@ const App = {
   },
   tmove(tid, d) {
     const t = TK(tid); if (!t) return;
-    const grp = S.tasks.filter(x => (x.status === 'archived') === (t.status === 'archived'));
+    const grp = S.tasks.filter(x => isClosed(x) === isClosed(t));
     const o = grp[grp.indexOf(t) + d]; if (!o) return;
     const a = S.tasks.indexOf(t), b = S.tasks.indexOf(o); S.tasks[a] = o; S.tasks[b] = t; save(); render();
   },
